@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <title>Mural de Recados (na nuvem!)</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 0 20px; }
+    form { display: flex; flex-direction: column; gap: 8px; margin-bottom: 30px; }
+    input, textarea, button { padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 4px; }
+    button { background: #007acc; color: white; border: none; cursor: pointer; }
+    .recado { border: 1px solid #eee; padding: 12px; margin-bottom: 10px; border-radius: 4px; }
+    .apagar { background: #c0392b; color: white; border: none; font-size: 12px; padding: 4px 8px; float: right; cursor: pointer; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <h1>☁️ Mural na nuvem</h1>
+  <form action="/salvar" method="post">
+    <input name="autor" placeholder="Seu nome" required>
+    <textarea name="mensagem" placeholder="Recado..." required></textarea>
+    <button type="submit">Salvar</button>
+  </form>
+  {% for r in recados %}
+    <div class="recado">
+      <form action="/deletar/{{ r.id }}" method="post" style="display:inline">
+        <button class="apagar" type="submit">apagar</button>
+      </form>
+      <strong>{{ r.autor }}</strong>
+      <p>{{ r.mensagem }}</p>
+    </div>
+  {% endfor %}
+</body>
+</html>
